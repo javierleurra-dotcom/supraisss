@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mi Vida ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Carta */
+.carta{
+  width:350px;
+  height:230px;
+  background:#e91e63;
+  border-radius:12px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.carta::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:175px solid transparent;
+  border-right:175px solid transparent;
+  border-top:115px solid #c2185b;
+}
+
+/* Contenido principal */
+.contenido{
+  display:none;
+  background:white;
+  width:700px;
+  max-height:90vh;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  overflow-y:auto;
+  animation:fadeIn 1s ease;
+}
+
+h2{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:#e91e63;
+}
+
+button{
+  margin:15px;
+  padding:14px 35px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff4b7d,#ff1e56);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.fotos img{
+  width:170px;
+  border-radius:15px;
+  margin:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ESCENA FINAL */
+.escenaFinal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  text-align:center;
+  animation:fadeIn 1s ease;
+}
+
+.escenaFinal h1{
+  font-family:'Great Vibes',cursive;
+  font-size:55px;
+  color:#ff4b7d;
+}
+
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:24px;
+  animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.95);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta" id="carta" onclick="abrirCarta()"></div>
+
+<div class="contenido" id="contenido">
+
+<h2>Mi vidita ❤️</h2>
+
+<p>
+mi amorcito a pesar de que estemos lejos esta vez, no dejare de pedirtelo, 
+ya que quiero que sea ahora y siempre y aunque este 14F no lo pasemos juntos 
+se que nuestro amor nos mantiene cerca, eres lo mas lindo y quiero que nunca 
+dejes de ser la mujer de mi vida, te amo infinito y por eso quiero preguntarte:
+</p>
+
+<h3>¿quieres ser mi san valentin?</h3>
+
+<button onclick="si()">Sí 💕</button>
+<button id="noBtn" onmouseover="moverNo()">No </button>
+
+<div class="fotos">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+</div>
+
+</div>
+
+<!-- ESCENA FINAL -->
+<div class="escenaFinal" id="escenaFinal">
+  <h1>Que felicidaaaad ❤️</h1>
+  <p style="font-size:22px;">Prometo hacerte feliz hoy y siempre</p>
+  <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="280">
+  <br><br>
+  <button onclick="volver()">Volver 💌</button>
+</div>
+
+<script>
+
+function abrirCarta(){
+  document.getElementById("carta").style.display="none";
+  document.getElementById("contenido").style.display="block";
+}
+
+function si(){
+  document.getElementById("escenaFinal").style.display="flex";
+  lanzarCorazones();
+}
+
+function volver(){
+  document.getElementById("escenaFinal").style.display="none";
+}
+
+function moverNo(){
+  const btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+function lanzarCorazones(){
+  for(let i=0;i<80;i++){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
